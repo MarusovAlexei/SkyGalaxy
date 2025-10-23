@@ -2,7 +2,7 @@ import { create } from "zustand";
 
 interface AuthState {
   isAuthenticated: boolean;
-  user: { username: string; role: "admin" | "mentor" } | null;
+  user: { username: string; role: "admin" | "mentor" | "user" } | null;
   login: (username: string, password: string) => boolean;
   logout: () => void;
 }
@@ -18,6 +18,12 @@ const MENTOR_CREDENTIALS = {
   username: "mentor",
   password: "jedi2024",
   role: "mentor" as const,
+};
+
+const USER_CREDENTIALS = {
+  username: "user",
+  password: "user2024",
+  role: "user" as const,
 };
 
 export const useAuthStore = create<AuthState>((set) => ({
@@ -48,6 +54,20 @@ export const useAuthStore = create<AuthState>((set) => ({
         user: {
           username: MENTOR_CREDENTIALS.username,
           role: MENTOR_CREDENTIALS.role,
+        },
+      });
+      return true;
+    }
+
+    if (
+      username === USER_CREDENTIALS.username &&
+      password === USER_CREDENTIALS.password
+    ) {
+      set({
+        isAuthenticated: true,
+        user: {
+          username: USER_CREDENTIALS.username,
+          role: USER_CREDENTIALS.role,
         },
       });
       return true;

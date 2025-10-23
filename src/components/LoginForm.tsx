@@ -15,18 +15,14 @@ export default function LoginForm() {
   const audioRef = useRef<HTMLAudioElement>(null);
 
   const toggleMusic = async () => {
-    console.log("🎵 Переключаем музыку с", musicPlaying, "на", !musicPlaying);
     const newState = !musicPlaying;
     setMusicPlaying(newState);
 
     // Если включаем музыку, запускаем воспроизведение
     if (newState && audioRef.current) {
       try {
-        console.log("🎵 Запускаем музыку после взаимодействия пользователя");
         await audioRef.current.play();
-        console.log("✅ Музыка успешно запущена!");
       } catch (error) {
-        console.log("❌ Ошибка при запуске музыки:", error);
         setMusicPlaying(false);
       }
     }
@@ -135,11 +131,7 @@ export default function LoginForm() {
       <div className="pirate-planet">
         <div className="planet-atmosphere" />
         <div className="planet-body" />
-        <div className="pirate-ships">
-          <div className="pirate-ship" />
-          <div className="pirate-ship" />
-          <div className="pirate-ship" />
-        </div>
+        
         {/* Ракета вокруг планеты */}
         <div className="rocket-orbiter">
           <div className="rocket">
@@ -255,6 +247,7 @@ export default function LoginForm() {
             <p>Тестовые учетные данные:</p>
             <p>Админ: admin / galaxy2024</p>
             <p>Ментор: mentor / jedi2024</p>
+            <p>Пользователь: user / user2024</p>
           </div>
         </form>
       </div>

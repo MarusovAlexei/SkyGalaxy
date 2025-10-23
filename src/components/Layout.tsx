@@ -1,14 +1,16 @@
-import React from "react";
+import React, { useState } from "react";
 import { useAuthStore } from "../store/authStore";
 import { useGameStore } from "../store/gameStore";
 import GalaxyScene from "./3D/GalaxyScene";
 import GameMap from "./GameMap";
 import AdminPanel from "./AdminPanel";
 import LoginForm from "./LoginForm";
+import UserProfile from "./UserProfile";
 
 export default function Layout() {
   const { isAuthenticated, user, logout } = useAuthStore();
   const { gameStarted, startGame, endGame, resetGame } = useGameStore();
+  const [currentPage, setCurrentPage] = useState<"game" | "profile">("game");
 
   if (!isAuthenticated) {
     return <LoginForm />;
@@ -49,12 +51,32 @@ export default function Layout() {
           </div>
 
           <div className="header-right">
+            <div className="navigation-buttons">
+              <button
+                onClick={() => setCurrentPage("game")}
+                className={`btn ${currentPage === "game" ? "btn-primary" : ""}`}
+                style={{ marginRight: "10px" }}
+              >
+                🎮 Игра
+              </button>
+              <button
+                onClick={() => setCurrentPage("profile")}
+                className={`btn ${
+                  currentPage === "profile" ? "btn-primary" : ""
+                }`}
+                style={{ marginRight: "10px" }}
+              >
+                👤 Профиль
+              </button>
+            </div>
             <div className="user-info">
               <span className="user-label">Вошли как:</span>
               <span className="user-role">
                 {user?.role === "admin"
                   ? "👑 Администратор"
-                  : "🧙‍♂️ Ментор-Джедай"}
+                  : user?.role === "mentor"
+                  ? "🧙‍♂️ Ментор-Джедай"
+                  : "👨‍🚀 Пользователь"}
               </span>
             </div>
             <button
@@ -70,15 +92,21 @@ export default function Layout() {
 
       {/* Основной контент */}
       <main className="main-content">
-        {/* Игровая карта */}
-        <div className="map-area">
-          <GameMap />
-        </div>
+        {currentPage === "game" ? (
+          <>
+            {/* Игровая карта */}
+            <div className="map-area">
+              <GameMap />
+            </div>
 
-        {/* Боковая панель */}
-        <aside className="sidebar">
-          <AdminPanel />
-        </aside>
+            {/* Боковая панель */}
+            <aside className="sidebar">
+              <AdminPanel />
+            </aside>
+          </>
+        ) : (
+          <UserProfile />
+        )}
       </main>
     </div>
   );
