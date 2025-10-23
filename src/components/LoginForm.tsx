@@ -7,15 +7,29 @@ export default function LoginForm() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
-  const [musicPlaying, setMusicPlaying] = useState(true); // По умолчанию включено
-  const [volume, setVolume] = useState(0.5);
+  const [musicPlaying, setMusicPlaying] = useState(false); // По умолчанию выключено из-за политики браузера
+  const [volume, setVolume] = useState(0.1); // 10% громкости по умолчанию
   const [panelHidden, setPanelHidden] = useState(false);
   const [musicFiles, setMusicFiles] = useState<string[]>([]);
   const [currentMusicIndex, setCurrentMusicIndex] = useState(0);
   const audioRef = useRef<HTMLAudioElement>(null);
 
-  const toggleMusic = () => {
-    setMusicPlaying(!musicPlaying);
+  const toggleMusic = async () => {
+    console.log("🎵 Переключаем музыку с", musicPlaying, "на", !musicPlaying);
+    const newState = !musicPlaying;
+    setMusicPlaying(newState);
+
+    // Если включаем музыку, запускаем воспроизведение
+    if (newState && audioRef.current) {
+      try {
+        console.log("🎵 Запускаем музыку после взаимодействия пользователя");
+        await audioRef.current.play();
+        console.log("✅ Музыка успешно запущена!");
+      } catch (error) {
+        console.log("❌ Ошибка при запуске музыки:", error);
+        setMusicPlaying(false);
+      }
+    }
   };
 
   const togglePanel = () => {
@@ -34,38 +48,55 @@ export default function LoginForm() {
     }
   }, [volume]);
 
+  // Обновляем громкость при изменении
+  useEffect(() => {
+    if (audioRef.current) {
+      audioRef.current.volume = volume;
+      console.log("🔊 Установлена громкость:", volume);
+    }
+  }, [volume]);
+
   // Загружаем список музыки при монтировании компонента
   useEffect(() => {
     const loadMusicFiles = async () => {
+      console.log("🎵 Начинаем загрузку списка музыки...");
       try {
-        // Список возможных файлов музыки
-        const possibleFiles = [
-          "mainScrin.mp3",
-          "star-wars-theme.mp3",
-          "space-ambient.mp3",
-          "galaxy-soundtrack.mp3",
-          "background-music.mp3",
-          "theme.mp3",
-          "ambient.mp3",
-        ];
+        // Список возможных файлов музыки (только в папке music)
+        const possibleFiles = ["mainScrin.mp3"];
 
+        console.log("🔍 Проверяем файлы:", possibleFiles);
         const availableFiles: string[] = [];
 
         // Проверяем каждый файл
         for (const file of possibleFiles) {
           try {
+            console.log(`📁 Проверяем файл: /music/${file}`);
             const response = await fetch(`/music/${file}`, { method: "HEAD" });
+            console.log(`📁 Ответ для ${file}:`, response.status, response.ok);
             if (response.ok) {
               availableFiles.push(file);
+              console.log(`✅ Файл найден: ${file}`);
             }
           } catch (error) {
-            // Файл не найден, продолжаем
+            console.log(`❌ Файл не найден: ${file}`, error);
           }
         }
 
+        console.log("📋 Найденные файлы:", availableFiles);
         setMusicFiles(availableFiles);
+
+        // Не включаем музыку автоматически из-за политики браузера
+        if (availableFiles.length > 0) {
+          console.log(
+            "🎵 Найдено музыкальных файлов:",
+            availableFiles.length,
+            "- музыка будет доступна для ручного запуска"
+          );
+        } else {
+          console.log("❌ Файлы музыки не найдены!");
+        }
       } catch (error) {
-        console.log("Не удалось загрузить список музыки:", error);
+        console.log("❌ Не удалось загрузить список музыки:", error);
       }
     };
 
@@ -119,20 +150,40 @@ export default function LoginForm() {
       </div>
 
       {/* Фоновая музыка */}
-      {musicPlaying && musicFiles.length > 0 && (
+      {musicFiles.length > 0 && (
         <audio
           ref={audioRef}
-          autoPlay
           loop
-          onError={() => {
-            console.log("Не удалось загрузить музыку");
+          muted={!musicPlaying}
+          onError={(e) => {
+            console.log("❌ Ошибка загрузки музыки:", e);
             setMusicPlaying(false);
           }}
           onEnded={() => {
+            console.log("🎵 Музыка закончилась, переключаем на следующий файл");
             // Переключаем на следующий файл
             if (musicFiles.length > 1) {
               setCurrentMusicIndex((prev) => (prev + 1) % musicFiles.length);
             }
+          }}
+          onLoadedData={() => {
+            console.log("🎵 Аудио данные загружены");
+            // Когда аудио загружено, запускаем воспроизведение
+            if (musicPlaying && audioRef.current) {
+              console.log("🎵 Запускаем музыку после загрузки данных");
+              audioRef.current.play().catch((error) => {
+                console.log("❌ Ошибка при запуске после загрузки:", error);
+              });
+            }
+          }}
+          onCanPlay={() => {
+            console.log("🎵 Музыка готова к воспроизведению");
+          }}
+          onPlay={() => {
+            console.log("🎵 Музыка начала воспроизводиться");
+          }}
+          onPause={() => {
+            console.log("⏸️ Музыка поставлена на паузу");
           }}
         >
           <source
@@ -209,21 +260,20 @@ export default function LoginForm() {
       </div>
 
       {/* Панель управления звуком */}
-      <div className={`audio-control-panel ${panelHidden ? "hidden" : ""}`}>
-        <div className="panel-toggle" onClick={togglePanel}>
-          <span>Звук</span>
-          <span className={`toggle-icon ${panelHidden ? "panel-hidden" : ""}`}>
-            {panelHidden ? "▲" : "▼"}
-          </span>
-        </div>
+      <div className="panel-toggle" onClick={togglePanel}>
+        <span>Звук</span>
+        <span className={`toggle-icon ${panelHidden ? "panel-hidden" : ""}`}>
+          {panelHidden ? "▲" : "▼"}
+        </span>
+      </div>
 
+      <div className={`audio-control-panel ${panelHidden ? "hidden" : ""}`}>
         <button
           type="button"
           onClick={toggleMusic}
           className={`audio-toggle ${musicPlaying ? "active" : ""}`}
         >
-          <span>{musicPlaying ? "🔊" : "🔇"}</span>
-          <span>{musicPlaying ? "Музыка" : "Без звука"}</span>
+          <span>{musicPlaying ? "⏸" : "▶"}</span>
         </button>
 
         <div className="volume-controls">
