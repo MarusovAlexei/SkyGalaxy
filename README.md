@@ -1,46 +1,144 @@
-# Getting Started with Create React App
+# 🚀 Галактическая Миссия Булочек-Джедаев
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+3D интерактивный сайт для корпоративной гонки в космическом стиле с админ-панелью для управления баллами команд.
 
-## Available Scripts
+## ✨ Особенности
 
-In the project directory, you can run:
+- **3D Галактическая карта** - интерактивная 3D сцена с планетами и кораблями команд
+- **Космические эффекты** - звездное поле, туманности, взрывы при колонизации планет
+- **Админ-панель** - управление баллами команд и метриками планет
+- **Система аутентификации** - вход для администратора и ментора
+- **Реальное время** - обновления в реальном времени на 3D карте
 
-### `npm start`
+## 🎮 Игровая механика
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+### Команды
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+- **Звездный Сокол** (Нортон) - синий цвет
+- **Андариль** (Тысячелетний Сокол) - розовый цвет
+- **Космический Крейсер** (Галактический Разведчик) - золотой цвет
 
-### `npm test`
+### Планеты для колонизации
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- **Планета Безупречного Качества** - качество звонков (цель: 4.7)
+- **Планета Супер-Продуктивности** - продуктивность (цель: 120%)
+- **Планета Высокого КСАТ** - удовлетворенность клиентов (цель: 4.5)
+- **Планета Стальных Нервов** - удержание клиентов (цель: 85%)
 
-### `npm run build`
+## 🔧 Технологии
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- **React 18** + **TypeScript** - основа приложения
+- **Three.js** + **React Three Fiber** - 3D графика
+- **Zustand** - управление состоянием
+- **Tailwind CSS** - стилизация
+- **React Router** - навигация
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## 🚀 Запуск проекта
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Установка зависимостей
 
-### `npm run eject`
+```bash
+npm install
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+### Запуск в режиме разработки
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```bash
+npm start
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+### Сборка для продакшена
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+```bash
+npm run build
+```
 
-## Learn More
+## 🔐 Учетные данные
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Администратор
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+- **Логин:** admin
+- **Пароль:** galaxy2024
+- **Возможности:** полное управление баллами и метриками
+
+### Ментор-Джедай
+
+- **Логин:** mentor
+- **Пароль:** jedi2024
+- **Возможности:** просмотр статистики
+
+## 🎯 Как использовать
+
+1. **Войдите в систему** используя учетные данные администратора
+2. **Запустите игру** кнопкой "Запустить игру"
+3. **Начисляйте очки командам** через админ-панель справа
+4. **Обновляйте метрики планет** для отслеживания прогресса
+5. **Наблюдайте за изменениями** на 3D карте в реальном времени
+
+## 🎨 3D Эффекты
+
+- **Звездное поле** - 2000+ частиц с анимацией
+- **Туманности** - объемные космические облака
+- **Следы кораблей** - анимированные следы за кораблями
+- **Взрывы** - эффекты при колонизации планет
+- **Интерактивность** - клик по объектам для получения информации
+
+## 📊 Админ-панель
+
+### Управление очками
+
+- Выбор команды
+- Ввод количества очков
+- Указание причины начисления
+- История всех начислений
+
+### Управление метриками
+
+- Выбор планеты
+- Обновление текущего значения метрики
+- Автоматическая проверка достижения цели
+
+### Статистика
+
+- Текущие очки всех команд
+- Статус колонизации планет
+- История изменений
+
+## 🎮 Игровой процесс
+
+1. **Формирование команд** - 3 команды по 6-7 человек
+2. **Ежемесячные миссии** - колонизация планет по метрикам
+3. **Квартальный финал** - создание "Конфедерации" из 3+ планет
+4. **Награды** - призы за достижения и победы
+
+## 🔧 Разработка
+
+### Структура проекта
+
+```
+src/
+├── components/
+│   ├── 3D/
+│   │   ├── GalaxyScene.tsx    # Основная 3D сцена
+│   │   └── Effects.tsx        # Космические эффекты
+│   ├── AdminPanel.tsx         # Панель администратора
+│   ├── LoginForm.tsx          # Форма входа
+│   └── Layout.tsx             # Основной макет
+├── store/
+│   ├── gameStore.ts           # Состояние игры
+│   └── authStore.ts           # Аутентификация
+└── types/
+    └── index.ts               # TypeScript типы
+```
+
+### Добавление новых эффектов
+
+Создайте компонент в `src/components/3D/Effects.tsx` и импортируйте в `GalaxyScene.tsx`
+
+### Кастомизация планет
+
+Измените массив `initialPlanets` в `src/store/gameStore.ts`
+
+## 🎉 Готово к запуску!
+
+Проект полностью настроен и готов к использованию. Запустите `npm start` и начинайте космическую гонку! 🚀

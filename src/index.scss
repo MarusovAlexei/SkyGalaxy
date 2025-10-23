@@ -1,0 +1,175 @@
+// SCSS Variables
+$font-family: "Orbitron", monospace;
+$primary-bg: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 50%, #16213e 100%);
+$star-field-bg: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+$cosmic-blue: #3b82f6;
+$cosmic-purple: #6b46c1;
+$cosmic-pink: #ec4899;
+$cosmic-gold: #f59e0b;
+
+// Mixins
+@mixin glow-effect($color, $intensity: 0.5) {
+  box-shadow: 0 0 20px rgba($color, $intensity);
+}
+
+@mixin planet-glow($color, $intensity: 0.6) {
+  box-shadow: 0 0 30px rgba($color, $intensity);
+}
+
+@mixin animation($name, $duration, $timing: ease-in-out, $iteration: infinite) {
+  animation: $name $duration $timing $iteration;
+}
+
+// Google Fonts
+@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap");
+
+// Reset and Base Styles
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: $font-family;
+  background: $primary-bg;
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+#root {
+  width: 100vw;
+  height: 100vh;
+}
+
+// Cosmic Effects
+.star-field {
+  background: $star-field-bg;
+}
+
+.cosmic-glow {
+  @include glow-effect($cosmic-blue);
+}
+
+.planet-glow {
+  @include planet-glow($cosmic-pink);
+}
+
+.ship-trail {
+  background: linear-gradient(90deg, transparent, $cosmic-blue, transparent);
+  @include animation(trail, 2s, linear);
+}
+
+// Animations
+@keyframes trail {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.rotate-slow {
+  @include animation(rotate, 20s, linear);
+}
+
+@keyframes rotate {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(360deg);
+  }
+}
+
+.float-animation {
+  @include animation(float, 6s);
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(5deg);
+  }
+}
+
+// Custom Tailwind-like utility classes
+.flex {
+  display: flex;
+}
+
+.flex-col {
+  flex-direction: column;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.w-full {
+  width: 100%;
+}
+
+.h-full {
+  height: 100%;
+}
+
+.p-4 {
+  padding: 1rem;
+}
+
+.m-4 {
+  margin: 1rem;
+}
+
+.bg-dark {
+  background-color: #0a0a0f;
+}
+
+.text-white {
+  color: #ffffff;
+}
+
+.rounded {
+  border-radius: 0.25rem;
+}
+
+.shadow-lg {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+    0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+// Button styles
+.btn {
+  @extend .flex, .items-center, .justify-center, .p-4, .rounded, .shadow-lg;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 25px -3px rgba(0, 0, 0, 0.2);
+  }
+
+  &.btn-primary {
+    background: linear-gradient(45deg, $cosmic-blue, $cosmic-purple);
+    color: white;
+  }
+
+  &.btn-secondary {
+    background: linear-gradient(45deg, $cosmic-purple, $cosmic-pink);
+    color: white;
+  }
+}
